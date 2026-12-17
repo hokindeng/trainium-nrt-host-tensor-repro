@@ -1,0 +1,12 @@
+2026-Dec-17 07:37:24.479034     8:8     ERROR   NRT:nrt_tensor_allocate                     Can not allocate tensor (name:x_HOST) on Host for NC:0
+2026-Dec-17 07:37:24.480047     8:8     ERROR   NRT:nrt_tensor_allocate                     Can not allocate tensor (name:y_HOST) on Host for NC:0
+==============================================================================
+model inputs/outputs in host-placed tensors
+versions: {"python": "3.12.3", "numpy": "2.5.5", "nki": "0.8.0+44686950052.g5b291982", "neuronx-cc": "2.29.16866.0+afdc7c06", "nrtpy": "2.36.8+bc66b3e0", "libnrt": "libnrt.so.2.36.8.0"}
+==============================================================================
+[DEVICE] nrt_tensor_allocate x2           -> 0 (NRT_SUCCESS), 0 (NRT_SUCCESS)
+[DEVICE] nrt_tensor_write                 -> 0 (NRT_SUCCESS)
+[DEVICE] nrt_execute                      -> 0 (NRT_SUCCESS), output[0,0] = 1.0 (expected 1.0)
+[HOST] nrt_tensor_allocate x2           -> 4 (NRT_RESOURCE), 4 (NRT_RESOURCE)
+
+VERDICT: REPRODUCED -- device placement works, host placement fails with 4 (NRT_RESOURCE)
